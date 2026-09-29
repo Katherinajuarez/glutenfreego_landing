@@ -1,12 +1,20 @@
-/* Global */
+/* Configuración de tema y Mapeo a Variables de Bootstrap */
 :root {
-  --mint-bg: #E7EFE0;
   --forest: #1E3A20;
   --mint: #C4DCAD;
   --beige: #F3E8CE;
   --ink: #2C332B;
-  --white: #FFFFFF;
-  --shadow: 0 22px 60px rgba(30, 58, 32, .12);
+  --mint-bg: #E7EFE0;
+  
+  /* Sobrescribimos el tema base de Bootstrap */
+  --bs-body-bg: var(--mint-bg);
+  --bs-body-color: var(--ink);
+  --bs-primary: var(--forest);
+  --bs-primary-rgb: 30, 58, 32;
+  --bs-font-sans-serif: 'Inter', sans-serif;
+  
+  /* Sombras y Radios Custom */
+  --shadow-custom: 0 22px 60px rgba(30, 58, 32, .12);
   --radius-lg: 32px;
   --radius-md: 22px;
 }
@@ -16,9 +24,6 @@ html {
 }
 
 body {
-  background-color: var(--mint-bg);
-  color: var(--ink);
-  font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
 
@@ -26,6 +31,7 @@ h1, h2, h3, .brand {
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* Header & Navegación */
 .site-header {
   background: rgba(231, 239, 224, .9);
   backdrop-filter: blur(16px);
@@ -36,31 +42,21 @@ h1, h2, h3, .brand {
   font-weight: 800;
   font-size: 1.35rem;
   letter-spacing: -.05em;
-  text-decoration: none;
 }
 
 .brand-mark {
   width: 38px;
   height: 38px;
   border-radius: 13px;
-  display: grid;
-  place-items: center;
   background: var(--forest);
   color: var(--mint);
 }
 
-.eyebrow,
-.section-kicker {
-  display: inline-flex;
-  align-items: center;
+.eyebrow, .section-kicker {
   color: var(--forest);
   background: rgba(196, 220, 173, .7);
   border: 1px solid rgba(30, 58, 32, .08);
-  padding: .55rem .9rem;
-  border-radius: 999px;
   font-size: .78rem;
-  font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: .08em;
 }
 
@@ -69,7 +65,6 @@ h1, h2, h3, .brand {
   font-size: clamp(2.75rem, 6vw, 5.8rem);
   line-height: .98;
   letter-spacing: -.07em;
-  font-weight: 800;
 }
 
 .hero-section h1 span {
@@ -77,29 +72,22 @@ h1, h2, h3, .brand {
   -webkit-text-stroke: 1.5px var(--forest);
 }
 
-.section-heading h2,
-.showcase-section h2,
-.download-panel h2 {
+.section-heading h2, .showcase-section h2, .download-panel h2 {
   color: var(--forest);
   font-size: clamp(2.2rem, 4vw, 4rem);
-  font-weight: 800;
   line-height: 1.04;
   letter-spacing: -.06em;
 }
 
-/* Botones */
+/* Botones de Tienda */
 .store-button {
-  display: inline-flex;
-  align-items: center;
-  gap: .75rem;
   min-width: 170px;
   padding: .78rem 1.1rem;
   background: var(--forest);
-  color: var(--white) !important;
+  color: #fff !important;
   border-radius: 15px;
   border: 1px solid var(--forest);
   transition: transform .2s ease, box-shadow .2s ease;
-  text-decoration: none;
 }
 
 .store-button:hover {
@@ -108,24 +96,20 @@ h1, h2, h3, .brand {
 }
 
 .store-button-light {
-  background: var(--white);
+  background: #fff;
   color: var(--forest) !important;
   border-color: rgba(30, 58, 32, .12);
 }
 
 .store-button-white {
-  background: var(--white);
+  background: #fff;
   color: var(--forest) !important;
-  border-color: var(--white);
+  border-color: #fff;
 }
 
-/* Mockups y otros elementos */
+/* Visuals y Phone Mockups */
 .hero-visual {
   min-height: 580px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .phone-mockup {
@@ -136,9 +120,6 @@ h1, h2, h3, .brand {
   border-radius: 48px;
   box-shadow: 25px 30px 60px rgba(30, 58, 32, .22);
   transform: rotate(3deg);
-  position: relative;
-  overflow: hidden;
-  z-index: 2;
 }
 
 .phone-mockup img {
@@ -152,7 +133,6 @@ h1, h2, h3, .brand {
   width: 110px;
   height: 25px;
   background: #111811;
-  position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
@@ -161,51 +141,35 @@ h1, h2, h3, .brand {
 }
 
 .floating-tag {
-  position: absolute;
-  z-index: 4;
-  background: var(--white);
+  background: #fff;
   color: var(--forest);
-  padding: .75rem 1rem;
-  border-radius: 999px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-custom);
   font-size: .78rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
 }
 
 .floating-tag i {
   background: var(--mint);
-  border-radius: 50%;
   width: 30px;
   height: 30px;
-  display: grid;
-  place-items: center;
-  margin-right: .35rem;
 }
 
 .tag-one { left: 2%; top: 19%; }
 .tag-two { right: 0; bottom: 20%; background: var(--beige); }
 
-/* Métricas, cards, paneles */
+/* Tarjetas y Métricas */
 .metrics-panel {
   background: var(--forest);
-  color: var(--white);
   border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-custom);
 }
 
 .metric {
-  padding: 2rem 1rem;
-  text-align: center;
   border-right: 1px solid rgba(255, 255, 255, .13);
 }
 
 .metric:last-child { border-right: 0; }
 
 .metric strong {
-  display: block;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 2.25rem;
   letter-spacing: -.05em;
@@ -215,34 +179,26 @@ h1, h2, h3, .brand {
   background: rgba(255, 255, 255, .7);
   border: 1px solid rgba(30, 58, 32, .07);
   border-radius: var(--radius-md);
-  padding: 1.65rem;
   transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-6px);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-custom);
 }
 
 .feature-icon {
   width: 52px;
   height: 52px;
-  display: grid;
-  place-items: center;
   border-radius: 16px;
   background: var(--mint);
   color: var(--forest);
   font-size: 1.25rem;
-  margin-bottom: 2.2rem;
 }
 
-/* Sección cómo funciona */
+/* Sección Cómo funciona / Screen Showcase */
 .screen-showcase {
   min-height: 580px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .screen-card {
@@ -250,10 +206,8 @@ h1, h2, h3, .brand {
   aspect-ratio: 9 / 18;
   border: 9px solid var(--ink);
   border-radius: 38px;
-  overflow: hidden;
   background: var(--ink);
-  box-shadow: var(--shadow);
-  position: absolute;
+  box-shadow: var(--shadow-custom);
 }
 
 .screen-card img {
@@ -273,92 +227,72 @@ h1, h2, h3, .brand {
 }
 
 .showcase-badge {
-  position: absolute;
   right: 0;
   bottom: 12%;
   z-index: 4;
   background: var(--beige);
   color: var(--forest);
   border-radius: 18px;
-  padding: .9rem 1.1rem;
-  font-weight: 800;
   font-size: .8rem;
-  box-shadow: var(--shadow);
-  display: inline-flex;
-  align-items: center;
+  box-shadow: var(--shadow-custom);
 }
 
 .step-item {
-  display: flex;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid rgba(58, 45, 30, 0.1);
+  border-bottom: 1px solid rgba(30, 58, 32, .1);
 }
 
 /* Testimonios */
 .testimonial-card {
-  background: var(--white);
+  background: #fff;
   border: 1px solid rgba(30, 58, 32, .07);
   border-radius: var(--radius-md);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
 }
 
 .featured-review {
   background: var(--forest);
-  color: var(--white);
+  color: #fff;
   transform: translateY(-10px);
 }
 
 .avatar {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
   background: var(--mint);
   color: var(--forest);
-  font-weight: 800;
 }
 
-/* Descarga y footer */
+/* Descarga y Footer */
 .download-panel {
-  position: relative;
-  overflow: hidden;
   background: var(--forest);
-  color: var(--white);
   border-radius: 38px;
   padding: 5rem;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-custom);
 }
 
 .download-decoration {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(90, 165, 20, 0.2);
+  border: 1px solid rgba(196, 220, 173, .2);
 }
 
 .decoration-one { width: 450px; height: 450px; right: -180px; top: -220px; }
 .decoration-two { width: 280px; height: 280px; right: 160px; bottom: -230px; }
 
+.site-footer {
+  background-color: var(--forest) !important;
+}
+
 .social-links a {
   width: 38px;
   height: 38px;
   border: 1px solid rgba(255, 255, 255, .15);
-  border-radius: 50%;
-  color: var(--white);
-  display: grid;
-  place-items: center;
+  color: #fff;
   transition: background .2s ease;
-  text-decoration: none;
 }
 
 .social-links a:hover {
   background: rgba(196, 220, 173, .15);
 }
 
-/* _Media queries mobile */
+/* Ajustes Responsivos */
 @media (max-width: 767.98px) {
   .hero-visual { min-height: 480px; }
   .phone-mockup { width: 260px; }
@@ -381,7 +315,6 @@ h1, h2, h3, .brand {
     border-width: 7px;
   }
 
-  /* Centrado adaptado para mobile sin cortes */
   .screen-card-back {
     transform: rotate(8deg) translate(35px, 10px);
   }
@@ -406,17 +339,19 @@ h1, h2, h3, .brand {
     margin-left: auto;
   }
 }
-
-/* Footer corregido*/
-.site-footer {
-  background-color: var(--forest) !important;
-  color: var(--white);
+/* Utilidades de Centrado para Contenedores de Iconos */
+.d-grid-center {
+  display: grid !important;
+  place-items: center !important;
 }
 
-.site-footer a {
-  transition: color 0.2s ease;
-}
-
-.site-footer a:hover {
-  color: var(--mint) !important;
+.brand-mark,
+.feature-icon,
+.avatar,
+.social-links a,
+.floating-tag i {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
 }
